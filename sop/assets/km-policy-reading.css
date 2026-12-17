@@ -1,0 +1,12 @@
+.shopify-policy__container {
+  box-sizing:border-box; width:min(100%,870px); max-width:870px; margin-inline:auto;
+  padding:clamp(30px,5vw,72px) clamp(20px,4vw,48px); overflow-wrap:anywhere;
+  color:var(--km-ink); font:430 clamp(16px,1.25vw,18px)/1.65 var(--km-body);
+}
+.shopify-policy__title { text-align:left; padding-bottom:24px; margin-bottom:28px; border-bottom:2px dashed #14265a42; }
+.shopify-policy__title::before { content:''; display:block; width:40px; height:14px; margin-bottom:15px; border-radius:12px; background:var(--km-cobalt); box-shadow:48px 0 var(--km-mint),96px 0 var(--km-lemon); }
+.shopify-policy__title h1 { margin:0; font:600 clamp(42px,5vw,66px)/1.05 var(--km-display); letter-spacing:-.03em; }
+.shopify-policy__body :is(h2,h3,h4) { scroll-margin-top:140px; font-family:var(--km-display); line-height:1.18; letter-spacing:-.015em; }
+.shopify-policy__body h2 { margin:1.25em 0 .4em; font-size:clamp(27px,2.6vw,34px); }
+.shopify-policy__body a { color:var(--km-cobalt); text-decoration:underline; text-underline-offset:4px; }
+.shopify-policy__body table { display:block; overflow-x:auto; }

@@ -1,0 +1,56 @@
+.km-materials__cover {
+  display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  padding-inline:max(var(--km-gutter),(100% - 1240px) / 2);
+  background:linear-gradient(145deg,#cbf3ef,#83dbe0);
+}
+.km-materials__intro { padding-block:var(--km-reading-space); align-self:center; }
+.km-materials__intro h1 { max-width:12ch; }
+.km-materials__intro p { max-width:46ch; margin:18px 0 32px; }
+.km-materials nav { display:flex; flex-wrap:wrap; gap:16px 10px; }
+.km-materials nav a {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px clamp(11px,1.6vw,21px); min-height:44px;
+  font:550 clamp(16px,1.3vw,19px)/1 var(--km-display);
+  --km-gel:var(--km-lemon); --km-gel-ink:var(--km-ink); text-decoration:none;
+}
+.km-materials nav a:nth-child(2) { --km-gel:#ff9bb9; }
+.km-materials nav a:nth-child(3) { --km-gel:#b2c4ff; }
+.km-materials figure { position:relative; align-self:center; justify-self:center;
+  width:min(85%,420px); aspect-ratio:1.18; overflow:hidden; background:white;
+  margin-block:36px; transform:rotate(4deg); border:7px solid white;
+  border-radius:52% 48% 48% 53% / 50% 48% 52% 50%; box-shadow:0 9px 0 #14265a1f; }
+.km-materials figure img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 65%; }
+.km-materials__reading {
+  width:var(--km-reading-width); margin:auto; padding-block:var(--km-reading-space);
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,3vw,42px) clamp(16px,1.8vw,26px);
+}
+.km-materials__reading article {
+  display:block; color:var(--km-ink);
+  scroll-margin-top:calc(var(--km-sticky-height,120px) + 24px);
+  padding:clamp(24px,2.3vw,34px);
+}
+.km-materials__reading .km-gel-icon {
+  --km-gel:var(--topic); width:56px; height:49px; margin:4px 0 16px; border-radius:16px;
+}
+.km-materials__reading .km-gel-icon svg {
+  width:30px; height:30px; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; fill:none;
+}
+.km-materials__reading article:target {
+  --km-tile:color-mix(in srgb,var(--topic) 17%,white);
+  --km-shell:color-mix(in srgb,var(--topic) 76%,white);
+  box-shadow:0 7px color-mix(in srgb,var(--topic) 64%,white);
+}
+.km-materials__reading #materials { --topic:#769afa; }
+.km-materials__reading #ages { --topic:var(--km-lemon); }
+.km-materials__reading #care { --topic:var(--km-candy); }
+.km-materials__reading #standards { --topic:var(--km-teal); }
+.km-materials__reading h2 { font-size:clamp(25px,2.3vw,33px); }
+.km-materials__reading p { max-width:52ch; margin-top:14px; }
+.km-materials__reading a { margin-top:22px; }
+@media(max-width:749px) {
+  .km-materials__cover,.km-materials__reading { grid-template-columns:1fr; }
+  .km-materials__cover { gap:0; }
+  .km-materials__cover figure { width:min(85%,285px); margin-block:0 36px; }
+  .km-materials__intro { padding-bottom:27px; }
+  .km-materials__reading { gap:28px; padding-top:52px; }
+}

@@ -1,0 +1,29 @@
+/* A shared editorial rhythm for the story, support and materials pages. */
+:is(.km-story,.km-support,.km-materials) {
+  --km-reading-width:min(1240px,100% - var(--km-gutter) * 2);
+  --km-reading-space:clamp(40px,5vw,68px);
+  --km-reading-gap:clamp(32px,6vw,84px);
+  --km-reading-title:clamp(40px,4.95vw,74px);
+  --km-reading-subtitle:clamp(31px,3.45vw,48px);
+  color:var(--km-ink);
+  background:var(--km-vanilla);
+  font:450 clamp(16px,1.18vw,18px)/1.56 var(--km-body);
+}
+:is(.km-story,.km-support,.km-materials) :where(h1,h2,h3,p,figure) { margin:0; color:inherit; }
+:is(.km-story,.km-support,.km-materials) :is(h1,h2,h3) {
+  font-family:var(--km-display);
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-.035em;
+  text-transform:none;
+  text-wrap:balance;
+}
+:is(.km-story,.km-support,.km-materials) h1 { font-size:var(--km-reading-title); }
+:is(.km-story,.km-support,.km-materials) h2 { font-size:var(--km-reading-subtitle); }
+:is(.km-story,.km-support,.km-materials) p { font:inherit; }
+:is(.km-story__play,.km-support__aside,.km-materials__reading) .km-soft-button {
+  --km-gel:var(--km-lemon); --km-gel-ink:var(--km-ink);
+  display:inline-flex; align-items:center; gap:.6em; min-height:46px; padding:10px 21px;
+  font:580 18px/1.2 var(--km-display); text-decoration:none;
+}
+:is(.km-story__play,.km-support,.km-materials__reading) a svg { width:18px; height:18px; }

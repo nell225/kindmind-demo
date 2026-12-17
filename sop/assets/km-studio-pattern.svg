@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="stud">
+      <path d="M-4.2 0v2.5c0 2.6 8.4 2.6 8.4 0V0" />
+      <ellipse rx="4.2" ry="2.05" />
+    </g>
+    <g id="single">
+      <path d="M0 1Q0 0 1-.8L6-5Q7-5.8 8.4-5.45L17.6-3.3Q19-3 19-1.6V5.8Q19 7 18 7.8L13 12Q12 12.8 10.5 12.45L1.4 10.3Q0 10 0 8.6ZM.5.3L10.6 2.5Q12 2.8 13 2L18.6-2.5M12 2.8V12.3" />
+      <use href="#stud" x="9.5" y="-4.1" />
+    </g>
+    <g id="double">
+      <path d="M0 1Q0 0 1-.8L6-5Q7-5.8 8.4-5.45L29.6-.5Q31-.2 31 1.2V8.6Q31 9.8 30 10.6L25 14.8Q24 15.6 22.6 15.3L1.4 10.3Q0 10 0 8.6ZM.5.3L22.6 5.3Q24 5.6 25 4.8L30.7.1M24 5.6V15" />
+      <use href="#stud" x="9.5" y="-4.1" />
+      <use href="#stud" x="21.5" y="-1.3" />
+    </g>
+    <g id="square">
+      <path d="M0 1Q0 0 1-.8L13-10.8Q14-11.6 15.4-11.3L36.6-6.3Q38-6 38-4.6V2.8Q38 4 37 4.8L25 14.8Q24 15.6 22.6 15.3L1.4 10.3Q0 10 0 8.6ZM.5.3L22.6 5.3Q24 5.6 25 4.8L37.6-5.6M24 5.6V15" />
+      <use href="#stud" x="16.5" y="-9.9" />
+      <use href="#stud" x="28.5" y="-7.1" />
+      <use href="#stud" x="9.5" y="-4.1" />
+      <use href="#stud" x="21.5" y="-1.3" />
+    </g>
+    <g id="long">
+      <path d="M0 1Q0 0 1-.8L6-5Q7-5.8 8.4-5.45L41.6 2.3Q43 2.6 43 4V9.4Q43 10.6 42 11.4L37 15.6Q36 16.4 34.6 16.1L1.4 8.3Q0 8 0 6.6ZM.5.3L34.6 8.1Q36 8.4 37 7.6L42.6 3M36 8.4V16" />
+      <use href="#stud" x="9.5" y="-4.1" />
+      <use href="#stud" x="21.5" y="-1.3" />
+      <use href="#stud" x="33.5" y="1.5" />
+    </g>
+  </defs>
+  <use href="#double" transform="translate(27 38) rotate(-14) scale(0.97)" />
+  <use href="#single" transform="translate(159 26) rotate(13) scale(0.9)" />
+  <use href="#square" transform="translate(293 44) rotate(8) scale(1.05)" />
+  <use href="#long" transform="translate(91 111) rotate(14) scale(0.93)" />
+  <use href="#double" transform="translate(226 122) rotate(-13) scale(1.12)" />
+  <use href="#single" transform="translate(371 108) rotate(-18) scale(1.16)" />
+  <use href="#square" transform="translate(19 205) rotate(6) scale(0.84)" />
+  <use href="#double" transform="translate(165 214) rotate(12) scale(0.95)" />
+  <use href="#long" transform="translate(313 208) rotate(-10) scale(0.91)" />
+</svg>

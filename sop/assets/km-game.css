@@ -1,0 +1,603 @@
+/* The two equal side spaces keep the playfield centred, even when the next
+   piece and the score change size. Every game cell is one --unit square. */
+.pop {
+  --available:calc(100svh - var(--km-sticky-height,102px));
+  --unit:clamp(18px,min(3.38vw,(var(--available) - 90px)/15),56px);
+  --wing:clamp(191px,min(22vw,var(--unit)*6.56),348px);
+  --gap:clamp(22px,5vw,112px);
+  --rail:clamp(165px,calc(var(--unit)*5.85),295px);
+  --sky:linear-gradient(#181986,#623cd9 33%,#bb6bed 59%,#ffbdd0 81%,#9343b6);
+  --rim:calc(var(--unit)*.32);
+  --ink:var(--km-navy);
+  --shade:#08427936;
+  position:relative; isolation:isolate; display:grid; place-content:center;
+  min-height:var(--available); padding:40px 0 50px; overflow:clip;
+  background:#c7f9fd;
+  font:600 18px/1.16 var(--km-display); color:var(--ink); text-align:center;
+}
+.pop[data-world=castle] {--deep:#201657}
+.pop[data-world=jungle] {
+  --deep:#023853;
+  --sky:linear-gradient(#005459,#08c4bc 44%,#9ce98e 68%,#f4e280 76%,#20b4bf);
+}
+.pop[data-world=ocean] {
+  --deep:#0a2e68;
+  --sky:linear-gradient(160deg,#004795,#008df3 36%,#06c6fc 64%,#a5efee 82%,#eab875);
+}
+.pop-scenery {
+  position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(circle at 8% 0,#fff9,transparent 18%),
+    radial-gradient(circle at 3% 23%,#fffb 0.15%,transparent .6%),
+    radial-gradient(circle at 88% 9%,#fff 0.18%,transparent .65%),
+    radial-gradient(circle at 92% 74%,#fff8,transparent 14%),
+    radial-gradient(ellipse at 8% 94%,#fd7ba9aa,transparent 27%),var(--sky);
+}
+.pop-scenery img {display:block; width:100%; height:100%; object-fit:cover}
+.pop[data-world=ocean] .pop-scenery img {height:109%; max-height:none; position:absolute; bottom:0}
+.pop [hidden] {display:none!important}
+.pop p,.pop h1,.pop h2 {margin:0; color:inherit; font:inherit; letter-spacing:normal}
+.pop button {cursor:pointer; font:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.pop button:disabled {cursor:default}
+.pop button:focus-visible {outline:3px solid var(--km-cobalt); outline-offset:5px}
+/* The park has four launch points. Anchor each one to its corner without
+   stretching the moulds or letting a character hide behind a control. */
+.pop-slides {
+  --edge:calc(50vw - var(--unit)*5 - var(--gap) - var(--wing));
+  --park-width:min(103vw,max(var(--available)*.97,var(--edge)*4.5));
+  --offset:clamp(0px,var(--park-width)*.164 - var(--edge),var(--park-width)*.069);
+  position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:clip;
+  background:radial-gradient(ellipse,#ecfffa,transparent 65%),linear-gradient(#a8edff,#c7f9fd 80%);
+}
+.pop-slides span {
+  position:absolute; inset:0; display:flex; justify-content:space-between;
+}
+.pop-slides span:last-child {--y:100%; align-items:end; inset-inline:calc(-1 * var(--offset))}
+.pop-slides span::before,.pop-slides span::after {
+  content:''; width:calc(var(--park-width)*.435); height:calc(var(--park-width)*.26);
+  background:var(--park) var(--x,0%) var(--y,0%) / var(--park-width) auto no-repeat;
+  mask-image:radial-gradient(ellipse 102% 102% at var(--x,0%) var(--y,0%),#000 77%,transparent 98%);
+}
+.pop-slides span::after {--x:100%}
+.pop-slides::before,.pop-slides::after {
+  content:''; position:absolute; left:2.25%; bottom:31%;
+  width:min(2.2vw,39px); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(ellipse 27% 16% at 30% 20%,#fff,transparent),
+    radial-gradient(circle at 76% 78%,#fff 3%,transparent 10%),
+    radial-gradient(circle at 42% 47%,transparent 48%,#ffffffa8 68%,#9ae4ff90 72%);
+  box-shadow:inset .14em -.14em .37em #ffbdea80,inset -.2em .22em .32em #a1e4ff80;
+}
+.pop-slides::after {left:auto; right:2.7%; bottom:49%; width:min(1.62vw,32px)}
+@media (prefers-reduced-motion:no-preference) {
+  .pop-slides::before,.pop-slides::after {animation:pop-rise 8s ease-in-out infinite both}
+  .pop-slides::after {animation-delay:-4s; animation-duration:7s}
+  @keyframes pop-rise {
+    0% {opacity:0; transform:translate(-40%,130%) scale(.53)}
+    26% {opacity:.86}
+    58% {transform:translate(38%,-175%)}
+    100% {opacity:0; transform:translate(4%,-425%) scale(1.15)}
+  }
+}
+.pop-arcade,.pop-console {
+  display:grid; align-items:center; column-gap:var(--gap);
+  font-variant-numeric:tabular-nums; user-select:none; -webkit-user-select:none;
+}
+.pop-arcade {grid-template-columns:var(--wing) auto}
+.pop-console {position:relative; grid-template-columns:calc(var(--unit)*10) var(--wing)}
+
+/* Game cartridges and daily prize. */
+.pop-library {display:grid; gap:calc(var(--unit)*.97)}
+.pop-library h1 {
+  position:relative; justify-self:center; color:var(--km-cobalt);
+  font:700 clamp(40px,calc(var(--unit)*1.5),79px)/1 var(--km-display); letter-spacing:-.04em;
+  -webkit-text-stroke:.108em white; paint-order:stroke fill;
+  filter:drop-shadow(0 .068em var(--ink)) drop-shadow(0 .075em .085em #0b4f8227);
+}
+.pop-library h1 svg {position:absolute; left:101%; top:-9%; width:.54em; height:auto}
+.pop-library__games {display:grid; gap:calc(var(--unit)*.76)}
+.pop .pop-library__games button {
+  --km-gel:#fbfdff; --km-peg:.41em; --km-depth:calc(var(--unit)*.145);
+  --km-corner:calc(var(--unit)*.55);
+  width:100%; min-width:0; min-height:60px; height:calc(var(--unit)*2.04);
+  display:grid; grid-template-columns:30% 1fr 13%; align-items:center;
+  font-size:clamp(18px,min(2vw,var(--unit)*.62),33px); font-weight:650;
+  padding:0 6% 0 3%; text-align:left; background:linear-gradient(158deg,#fff,#eff8ff);
+  box-shadow:inset 0 3px 2px #fff,inset 0 -4px 5px #bee3fb70,0 var(--km-depth) #b5d3eb,
+    0 calc(var(--km-depth) + 3px) 0 #1e58851b,0 10px 20px #07528312;
+}
+.pop .pop-library__games [aria-current] {
+  --km-gel:#476bfa; color:white;
+  background:radial-gradient(ellipse 24% 6% at 20% 6%,#ffffff83,transparent),
+    linear-gradient(168deg,#759dff,#4365f6 41%,#2945db 86%,#4659ef);
+  box-shadow:inset 1px 2px 1px #ffffffde,inset 0 0 0 2px #ffffff63,inset 0 -5px 7px #a5baff70,
+    0 var(--km-depth) #2439b3,0 calc(var(--km-depth) + 4px) #24327920,0 15px 20px #236cb730;
+}
+.pop .pop-library__games [data-game=snake] {grid-template-columns:30% 1fr}
+.pop-library__games :is(canvas,.pop-snake) {width:98%; height:auto; justify-self:center; filter:drop-shadow(0 .09em .075em #10145344)}
+.pop-game-title {margin-left:.34em; letter-spacing:-.022em; white-space:nowrap}
+.pop-game-title small {display:block; font-weight:500; margin-top:.12em; color:#52648b; font-size:max(12px,.57em); letter-spacing:0}
+.pop-game-play {width:100%; height:auto; color:var(--km-cobalt); background:white; border-radius:50%; box-shadow:0 3px 1px #0c208353}
+.pop-reward {
+  display:grid; grid-template-columns:21% 1fr; gap:.24em 5%; text-align:left; align-items:center;
+  margin:0 3%; font-size:clamp(13px,calc(var(--unit)*.34),17px);
+}
+.pop-reward svg {width:100%; aspect-ratio:1; grid-row:span 2; transform:rotate(-13deg); filter:drop-shadow(0 4px 3px #147baa30)}
+.pop-reward h2 {font-size:1.53em; font-weight:670; letter-spacing:-.02em}
+.pop-reward p {font:500 1em/1.38 var(--km-body); color:#30476e}
+.pop-reward strong {font-weight:800; color:#c5175d; white-space:nowrap}
+
+/* Polished milky case with a recessed, backlit window. */
+.pop-machine {
+  position:relative; border-radius:calc(var(--unit)*.7); background:#12458a;
+  box-shadow:0 calc(var(--unit)*.47) calc(var(--unit)*.68) var(--rim) #09588b30;
+}
+.pop-machine::before {
+  content:''; position:absolute; inset:calc(-1 * var(--rim)); border-radius:calc(var(--unit)*1.02);
+  background:linear-gradient(155deg,#ffffff 4%,#e7fbff 35%,#fff 55%,#d3e9ff 97%);
+  box-shadow:inset 0 3px 3px white,inset 0 -3px 4px #8ed7fd90,inset 0 0 0 2px #ffffffed,
+    0 calc(var(--unit)*.17) #94caeb,0 calc(var(--unit)*.24) #345d9427;
+}
+.pop-screen {
+  position:relative; isolation:isolate; overflow:hidden; border-radius:inherit;
+  background:var(--deep,#201657);
+  box-shadow:0 0 0 2px #6e9ccb6b;
+}
+.pop-screen::before,.pop-screen::after {content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit}
+.pop-screen::before {
+  z-index:-1; opacity:0;
+  background:
+    linear-gradient(#d2fdff1f 1px,transparent 1px) 0 0/10% calc(100% / 15),
+    linear-gradient(90deg,#d2fdff1f 1px,transparent 1px) 0 0/10% calc(100% / 15),
+    linear-gradient(to bottom,color-mix(in srgb,var(--deep) 48%,transparent),color-mix(in srgb,var(--deep) 73%,transparent) 54%,color-mix(in srgb,var(--deep) 86%,transparent));
+}
+.pop-screen::after {box-shadow:inset 0 3px 9px #0f144662,inset 1px 0 2px #0f144652}
+.is-playing .pop-screen::before {opacity:1}
+.pop-screen canvas {display:block; width:100%; height:auto}
+/* The light stays behind the glass, so even the corner cells remain playable. */
+@property --pop-hue-angle {syntax:"<angle>"; inherits:false; initial-value:0deg}
+.pop-boost,.pop-multiplier {display:none}
+.is-boosted .pop-boost {
+  display:block; pointer-events:none; position:absolute; inset:calc(-1 * var(--rim));
+  border-radius:calc(var(--unit)*1.02);
+  background:repeating-conic-gradient(from var(--pop-hue-angle,0deg),
+    #f72d9c 0%,#ff99bc 7%,#fff 9%,#3afff1 12%,#07bcff 20%,#8163ff 30%,#ff68eb 38%,#ff328c 43%,#f72d9c 50%);
+  box-shadow:inset 0 0 0 2px #fff, inset 0 0 calc(var(--rim)*.8) 3px #fff9,
+    0 0 .45em #fff,0 0 1.1em #ee57ec,0 0 2em #54c4ff,0 calc(var(--unit)*.15) #8e78e3;
+}
+.pop-boost::after {
+  content:""; position:absolute; inset:calc(var(--rim)*.29); border-radius:calc(var(--unit)*.93);
+  box-shadow:inset 0 2px 1px #fffe, inset 0 -2px 2px #fffb;
+}
+.pop-boost i {
+  position:absolute; width:calc(var(--unit)*.82); aspect-ratio:1; color:#fff;
+  filter:drop-shadow(0 0 .22em #fff) drop-shadow(0 0 .35em #ff66d3);
+}
+.pop-boost i::before,.pop-boost i::after {
+  content:""; position:absolute; inset:0; background:currentColor;
+  clip-path:polygon(50% 0,59% 34%,67% 43%,100% 50%,67% 57%,59% 66%,50% 100%,41% 66%,33% 57%,0 50%,33% 43%,41% 34%);
+}
+.pop-boost i::after {transform:translate(-52%,65%) scale(.43)}
+.pop-boost i:first-child {top:8%; left:calc(var(--unit)*-.4)}
+.pop-boost i:nth-child(2) {top:27%; right:calc(var(--unit)*-.41); animation-delay:-.8s}
+.pop-boost i:nth-child(3) {bottom:16%; right:calc(var(--unit)*-.45); animation-delay:-.4s}
+.pop-boost i:last-child {bottom:26%; left:calc(var(--unit)*-.47); animation-delay:-1.2s}
+.is-boosted .pop-earned svg {display:none}
+.is-boosted .pop-multiplier {
+  display:grid; place-content:center; width:1.94em; aspect-ratio:1; flex:none;
+  background:linear-gradient(155deg,#ffaec7,#fa3586 43%,#dc0458 78%,#ff77bd);
+  box-shadow:inset 0 2px 1px #fff8,0 .14em #ac1d73,0 .22em .35em #bf198444;
+  color:white; font-weight:700; border-radius:40%; transform:rotate(-10deg);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pop-boost {animation:pop-glow 4.5s linear infinite}
+  .pop-boost i {animation:pop-shine 1.6s ease-in-out infinite}
+  .pop-multiplier {animation:pop-power .48s cubic-bezier(.28,1.6,.54,1)}
+  .pop-console:has(dialog[open]) :is(.pop-boost,.pop-boost i) {animation-play-state:paused}
+  @keyframes pop-glow {to {--pop-hue-angle:360deg}}
+  @keyframes pop-shine {
+    0%,100% {transform:scale(.48) rotate(12deg); opacity:.58}
+    50% {transform:scale(1.14) rotate(-12deg); opacity:1}
+  }
+  @keyframes pop-power {from {transform:rotate(20deg) scale(.45,1.3)}}
+}
+.pop-start {position:absolute; inset:0; padding-top:calc(var(--unit)*8.45); display:flex; flex-direction:column; align-items:center}
+.pop .pop-tip {
+  position:absolute; bottom:5%; display:flex; align-items:center; gap:.3em; padding:.43em .78em;
+  border-radius:2em; color:white; background:#141455d9; box-shadow:0 0 0 1.5px #fffc,0 .23em .4em #19185a45;
+  font-size:clamp(10px,calc(var(--unit)*.4),21px); white-space:nowrap;
+}
+.pop-tip svg {width:1em; height:1.2em}
+.pop-tip strong {color:#ffea58; font-weight:700}
+@media (max-height:610px), (max-width:360px) {
+  .pop .pop-tip {font-size:clamp(10px,calc(var(--unit)*.45),15px); padding:.36em .5em; gap:.2em}
+  .pop-tip svg {display:none}
+}
+.pop .pop-logo {
+  position:absolute; top:calc(var(--unit)*1.04); width:max-content;
+  font:700 calc(var(--unit)*1.75)/1 var(--km-display); letter-spacing:-.032em;
+  transform:rotate(-4deg); color:#ffdf3f; -webkit-text-stroke:.108em white; paint-order:stroke fill;
+  filter:drop-shadow(0 .08em #172a78) drop-shadow(0 .08em .05em #1217685f);
+}
+.pop-logo strong {color:#ff3c88; font-weight:inherit}
+.pop-logo b,.pop-logo span,.pop-logo strong {font-weight:inherit; paint-order:stroke fill}
+.pop-logo b {
+  display:inline-block; position:relative; text-shadow:0 .035em #f79a0e;
+}
+.pop-logo b::after {
+  content:attr(data-letter); position:absolute; inset:0;
+  color:transparent; -webkit-text-stroke:0; text-shadow:none;
+  background:linear-gradient(177deg,#fffed0 12%,#fff26a 29%,#ffe32f 46%,#ffbd0c 68%,#ffdf3b 82%); -webkit-background-clip:text; background-clip:text;
+}
+.pop-logo strong b {text-shadow:0 .035em #c62058}
+.pop-logo strong b::after {background-image:linear-gradient(177deg,#ffd6da 9%,#ff7fae 24%,#ff4388 46%,#ff2472 66%,#ff6a96 80%)}
+.pop-logo strong b:last-child {rotate:9deg}
+.pop .km-soft-button {color:var(--ink); font-weight:660; transition:transform .15s ease-out}
+.pop button[data-play] {
+  --km-gel:#ffdc25; --km-peg:.29em; --km-depth:.16em; --km-corner:.52em;
+  position:relative; font-size:calc(var(--unit)*.96); line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; gap:.34em; width:51%; padding:.37em 0 .43em;
+  background:radial-gradient(ellipse 17% 8% at 17% 12%,#fff,transparent),
+    linear-gradient(172deg,#fff690,#ffdf33 43%,#ffd11c 83%,#ffe65f);
+  box-shadow:inset 1px 3px 2px #fffdd6,inset 0 -3px 4px #fff574,0 var(--km-depth) #e99512,0 .26em 0 #16227142,0 .3em .32em #0f23573d;
+}
+.pop button[data-play] svg {width:.69em; height:.69em}
+.pop button[data-play]::before,.pop button[data-play]::after {width:18%}
+.pop-pad {display:none}
+.pop-pad button.km-soft-button {
+  --km-gel:#5be1eb; --km-peg:6px; --km-corner:16px; --km-tap-spring:disabled;
+  display:grid; place-items:center; padding:0; height:var(--key-height); width:100%;
+  touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
+  transition:transform .08s, box-shadow .08s;
+}
+.pop-pad button[data-arrow=up] {--km-gel:#ffda34}
+.pop-pad button[data-arrow=down] {--km-gel:#ff94bc}
+.pop-pad svg {width:30px; height:30px; pointer-events:none; filter:drop-shadow(0 1px 0 #fff9)}
+.pop .pop-pad button:is(:active,.pressed) {
+  transform:translateY(4px) scale(.97,.95);
+  box-shadow:inset 0 3px 6px #14265a24,0 2px var(--lip);
+}
+.pop .pop-toast {
+  position:absolute; left:0; top:35%; width:100%; pointer-events:none; color:#ffdf40;
+  font-size:calc(var(--unit)*1.32); font-weight:700; -webkit-text-stroke:.11em white;
+  paint-order:stroke fill; filter:drop-shadow(0 .08em #182060);
+}
+
+/* One pair of toy companions moves from the cover to the live score. */
+.pop-friends {
+  --pair:calc(var(--unit)*6.67);
+  position:absolute; width:var(--pair); top:calc(var(--unit)*3.07); left:calc(var(--unit)*5 - var(--pair)/2);
+  pointer-events:none; filter:drop-shadow(0 calc(var(--unit)*.18) calc(var(--unit)*.085) #10186155);
+}
+.pop-players {position:relative; transform-origin:50% 86%}
+.pop-players img {display:block; width:100%; height:auto}
+.pop-players .pop-cover-photo {aspect-ratio:980/685; object-fit:contain}
+.pop-cover-photo + .pop-gamepad {display:none}
+.pop-gamepad {position:absolute; inset:0; width:100%; height:100%}
+.pop-gamepad path,.pop-gamepad circle {opacity:0}
+.is-playing .pop-friends {
+  position:static; width:calc(var(--unit)*3.25); z-index:1;
+  margin:0 auto calc(var(--unit)*-.28); filter:drop-shadow(0 3px 3px #2e418853);
+}
+
+/* Score and controls use the same moulds as the header and the shop. */
+.pop-control {
+  width:var(--rail); justify-self:center; display:flex; flex-direction:column;
+  align-items:center; gap:calc(var(--unit)*.92);
+}
+.is-playing .pop-control {gap:calc(var(--unit)*.49)}
+.pop-info {width:100%}
+.pop-tools {display:flex; justify-content:space-around; gap:6px; width:100%}
+.pop button.km-gel-icon {
+  padding:0; border:none; color:var(--ink); width:clamp(36px,calc(var(--unit)*1.27),60px); aspect-ratio:1;
+  background-color:#fff; transition:transform .12s;
+  box-shadow:inset 1px 2px 2px #fff,inset -1px -2px 3px #fffb,inset 0 -6px 10px var(--resin),
+    0 5px color-mix(in srgb,var(--resin) 80%,#064271),0 9px 0 #294d9217,0 10px 15px #3364981c;
+}
+.pop .km-gel-icon svg {width:52%; height:52%; pointer-events:none}
+.pop [data-pause] {--km-gel:#af9afe}
+.pop [data-sound] {--km-gel:#3ce2c6}
+.pop [data-help] {--km-gel:#ffdb47}
+.pop [data-close] {--km-gel:#ffadc6}
+.pop [data-pause]:disabled {filter:saturate(.48); color:#5d6590}
+.pop [aria-pressed=true] .pop-off,.pop [aria-pressed=false] .pop-on {display:none}
+.pop-panel {
+  width:100%; padding:.85em .87em; border-radius:1.32em;
+  background:linear-gradient(150deg,#fff,#f9fdff); font-size:clamp(15px,calc(var(--unit)*.49),24px);
+  box-shadow:inset 1px 2px 1px white,inset 0 -4px 7px #c3e2ff94,0 .26em 0 #acd1eb,0 .39em 0 #1338851a,0 .55em 1em #06578414;
+}
+.pop-next,.pop-earned {display:flex; align-items:center; justify-content:space-between; gap:.32em}
+.pop-next {padding-bottom:.55em; border-bottom:2px dashed #d5e4f5; margin-bottom:.54em}
+.pop-next canvas {width:41%; height:auto}
+.pop-earned svg {width:18%; aspect-ratio:1; transform:rotate(-10deg)}
+.pop-earned div {display:flex; flex:1; align-items:center; justify-content:space-between}
+.pop-earned strong,.pop-stats strong {display:block; font-weight:700; color:var(--km-cobalt); font-size:1.54em; line-height:1}
+.pop-earned strong {color:#e42372; font-size:1.73em}
+.pop-stats {margin-top:.78em; display:grid; grid-template-columns:1fr 1fr; font-size:.88em}
+.pop-stats div+div {border-left:2px solid #dce9f7}
+.pop-stats strong {margin-top:.12em}
+.pop .pop-hints {display:grid; gap:calc(var(--unit)*.33); text-align:left; font-size:clamp(14px,calc(var(--unit)*.42),21px)}
+.pop-hints h2 {justify-self:center; font-size:1.12em; font-weight:650; margin-bottom:.38em}
+.pop-hints div {display:flex; align-items:center; gap:.85em; white-space:nowrap}
+.pop-hints span {width:3.8em; display:flex; justify-content:center; gap:.29em; flex-shrink:0}
+.pop-hints kbd {
+  width:1.69em; height:1.49em; display:grid; place-items:center; color:var(--ink);
+  border-radius:.41em; background:linear-gradient(165deg,white,#f1f9ff); box-shadow:inset 0 -2px 0 #cfedff,0 3px #94b9e2,0 5px 0 #154a9824;
+  font:inherit;
+}
+.pop-hints kbd.pressed {transform:translateY(3px); background:#ffe362; box-shadow:none}
+.is-playing .pop-hints {grid-template-columns:repeat(3,1fr); gap:0; width:100%; margin-top:.32em}
+.is-playing .pop-hints h2 {display:none}
+.is-playing .pop-hints div {flex-direction:column; gap:.64em}
+.pop-hints svg {width:1.09em; height:1.09em}
+@media (any-pointer:coarse), (max-width:760px), (max-aspect-ratio:6/7) {
+  .pop {--key-height:clamp(46px,6.6svh,64px)}
+  body:has(#PBarNextFrame) .pop {--preview-space:76px}
+  .pop .pop-hints {display:none}
+  .pop-pad {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px 12px; width:100%}
+}
+[data-arrow=left] svg {transform:rotate(-90deg)}
+[data-arrow=right] svg {transform:rotate(90deg)}
+[data-arrow=down] svg {transform:rotate(180deg)}
+
+@media (hover:hover) {
+  .pop button:not(:disabled):hover {filter:saturate(1.1); transform:translateY(-2px) scale(1.035)}
+}
+.pop button:not(:disabled):is(:active,.held) {transform:translateY(4px) scale(1.06,.88)}
+html:has(.pop-dialog[open]) {overflow:hidden}
+.pop .pop-dialog {
+  color:var(--ink); width:min(414px,92vw); max-height:90dvh;
+  padding:0; border:3px solid white; border-radius:34px; margin:auto;
+  background:linear-gradient(#fff 40%,#fffaeb); box-shadow:0 8px #a7d6f8,0 24px 60px #10164544;
+  font:600 18px/1.25 var(--km-display);
+}
+.pop-dialog::backdrop {background:#12155385; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.pop-modal {position:relative; padding:28px clamp(20px,6vw,36px)}
+.pop-dialog .pop-close {position:absolute; top:17px; right:17px; width:40px}
+.pop-dialog .pop-medal {width:72px; height:72px; margin:0 auto 8px}
+.pop .pop-modal h2 {font-weight:700; font-size:clamp(29px,6vw,38px); letter-spacing:-.035em}
+.pop-modal .pop-round {margin:6px 0 0; color:#435783}
+.pop-modal .pop-result {font-size:32px; color:#d9146c; font-weight:700; margin:12px auto}
+.pop-modal .pop-note, #pop-instructions {font:500 16px/1.48 var(--km-body); margin-top:10px}
+.pop-modal .pop-note:empty {display:none}
+#pop-instructions ul {padding-left:1.3em; text-align:left; margin-block:14px}
+.pop-boost-rule {
+  margin:14px 0; padding:12px; border-radius:18px; background:linear-gradient(135deg,#dcfff9,#f3e6ff);
+}
+.pop-boost-rule strong {display:block; font:700 21px/1.3 var(--km-display); color:#ad1157; margin-bottom:4px}
+@media (max-height:810px), (max-width:440px) {
+  .pop-modal:has(#pop-instructions:not([hidden])) {padding:22px 18px}
+  .pop-dialog:has(#pop-instructions:not([hidden])) .pop-medal {width:48px; height:48px}
+  #pop-instructions {font-size:15px; line-height:1.35}
+}
+@media (max-height:650px) {
+  .pop-dialog:has(#pop-instructions:not([hidden])) .pop-medal {display:none}
+  .pop-modal:has(#pop-instructions:not([hidden])) {padding:18px 14px}
+  #pop-instructions {font-size:14px; line-height:1.26}
+  .pop-modal:has(#pop-instructions:not([hidden])) .pop-options {margin-top:16px}
+  #pop-instructions ul,.pop-boost-rule {margin-block:9px}
+}
+.pop-options {margin-top:26px; display:grid; gap:25px}
+.pop-options .km-soft-button {min-height:52px; font-size:21px}
+.pop-options .pop-secondary.km-soft-button {--km-gel:#d0c8ff; --km-peg:7px}
+@media (prefers-reduced-motion:no-preference) {
+  .pop-dialog[open] {animation:pop-open .32s cubic-bezier(.3,1.55,.53,1)}
+  @keyframes pop-open {from {opacity:.1; transform:translateY(20px) scale(.89)} to {opacity:1; transform:none}}
+}
+.pop-dialog #pop-dialog-title:focus {outline:none}
+.pop-success .pop-options {grid-template-columns:1.25fr 1fr; gap:14px}
+.pop .pop-success .pop-options button {font-size:clamp(16px,4.5vw,20px); padding:8px 4px}
+.pop-daily {margin:24px auto 0}
+.pop-tally {display:flex; align-items:center; justify-content:space-between; font-size:clamp(16px,4.5vw,19px); gap:6px}
+.pop-tally strong {font-variant-numeric:tabular-nums; color:#08675c; white-space:nowrap}
+.pop-meter {
+  height:18px; margin-top:8px; border-radius:99px; overflow:hidden;
+  background:#e2ebf9; box-shadow:inset 0 2px 3px #35457820;
+}
+.pop-meter span {
+  display:block; border-radius:inherit; height:100%;
+  background:linear-gradient(90deg,#00ad9e,#39d6a2); box-shadow:inset 0 -3px #00877255,inset 0 3px #ffffff55;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pop-meter span {animation:pop-fill .55s ease-out both; transform-origin:left}
+  @keyframes pop-fill {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+}
+.pop-dialog .pop-prize,.pop-success .pop-medal {display:none}
+.pop .pop-success {
+  width:min(465px,94vw);
+  background:radial-gradient(ellipse 80% 48% at 50% 0%,#a9f9e9,transparent),linear-gradient(white 60%,#fffaec);
+  box-shadow:0 8px #a4dfdf,0 24px 60px #10164544;
+}
+.pop-success .pop-modal {padding-bottom:36px}
+.pop-success .pop-prize {display:block; width:128px; height:auto; margin:0 auto 4px}
+.pop-success .pop-modal .pop-result {
+  width:fit-content; padding:5px 22px 7px; border-radius:24px;
+  background:#fff0f6; box-shadow:0 4px #ffd6e7; font-size:clamp(28px,6vw,36px);
+}
+.pop-success .pop-modal .pop-note {max-width:34ch; margin:12px auto 0; font-size:15px}
+.pop-success .pop-modal .pop-round {font-size:clamp(14px,3.9vw,17px); text-wrap:balance}
+@media (max-height:620px) {
+  .pop-success .pop-modal {padding:14px 16px 24px}
+  .pop-success .pop-prize {width:84px}
+  .pop-success .pop-daily {margin-top:14px}
+  .pop-success .pop-options {margin-top:18px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pop-success .pop-prize {animation:pop-prize-in .52s ease-out both; transform-origin:center 90%}
+  @keyframes pop-prize-in {
+    from {transform:scale(.58,.42); opacity:0}
+    47% {transform:translateY(-6px) scale(.96,1.12)}
+    73% {transform:scale(1.1,.9)}
+    to {transform:none; opacity:1}
+  }
+}
+
+@media (min-width:761px) and (min-aspect-ratio:6/7) and (min-height:611px) {
+  body:has(#PBarNextFrame) .pop {
+    --available:calc(100svh - var(--km-sticky-height,102px) - 68px);
+  }
+}
+
+/* On narrow screens the game picker, board and score form a single column. */
+@media (max-width:760px) and (min-height:611px), (max-aspect-ratio:6/7), (max-width:499px), (max-width:760px) and (orientation:portrait) {
+  .pop {
+    --tabs:clamp(42px,12vw,65px);
+    --tools:clamp(36px,10vw,46px);
+    --stats:clamp(45px,12vw,60px);
+    --space:clamp(16px,2.5svh,24px);
+    --top:clamp(16px,2.8svh,26px);
+    --bottom:calc(18px + max(var(--preview-space,0px),env(safe-area-inset-bottom,0px)));
+    --unit:clamp(14px,min((100vw - 52px)/10,(var(--available) - max(var(--tabs),var(--stats)) - var(--tools) - var(--key-height) - var(--space)*3 - var(--top) - var(--bottom))/15),48px);
+    padding:var(--top) 0 var(--bottom);
+  }
+  .pop:has(.is-playing) .pop-library,.pop-console:not(.is-playing) .pop-panel {display:none}
+  .pop-slides {--park-width:min(86vw,625px); --offset:0px}
+  .pop-slides span {--park:var(--park-mobile)}
+  .pop-slides::before,.pop-slides::after {display:none}
+  .pop-arcade {grid-template-columns:min(calc(100vw - 34px),560px); row-gap:var(--space)}
+  .pop-library h1,.pop-reward {display:none}
+  .pop-library__games {grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+  .pop .pop-library__games button,.pop .pop-library__games [data-game=snake] {
+    grid-template-columns:36% 1fr; font-size:clamp(15px,4.3vw,22px); padding:0 3%;
+    min-height:0; height:var(--tabs); --km-depth:4px; --km-corner:15px;
+  }
+  .pop-game-play {display:none}
+  .pop-game-title small {font-size:clamp(10px,2.75vw,13px)}
+  .pop-library__games :is(canvas,.pop-snake) {max-height:var(--tabs); justify-self:center; max-width:var(--tabs)}
+  .pop-console {grid-template-columns:100%; grid-template-rows:auto var(--tools) var(--key-height); row-gap:var(--space); justify-items:center}
+  .pop-console.is-playing {grid-template-rows:var(--tools) auto var(--stats) var(--key-height)}
+  .pop .pop-pad {
+    grid-column:1; width:min(100%,380px); grid-template-columns:1fr 1fr 8px 1fr 1fr;
+    gap:clamp(9px,2.4vw,15px);
+  }
+  .pop-pad [data-arrow=up] {grid-column:4}
+  .pop-pad button.km-soft-button {--km-corner:clamp(13px,4vw,20px)}
+
+  .pop-machine {grid-area:1/1; width:calc(var(--unit)*10)}
+  .is-playing .pop-machine {grid-row:2}
+  .pop-control,.pop-info {display:contents}
+  .pop-tools {grid-area:2/1; width:auto; gap:clamp(16px,5vw,30px)}
+  .is-playing .pop-tools {grid-area:1/1; translate:calc(-1 * var(--tools)) 0}
+  .pop .pop-tools button.km-gel-icon {width:var(--tools)}
+  .pop-friends {left:calc(50% - var(--pair)/2)}
+  .is-playing .pop-friends {grid-area:1/1; width:calc(var(--tools)*1.8); margin:0; translate:calc(var(--tools)*2.18) 0}
+  .pop-panel {
+    grid-area:3/1; display:flex; align-items:stretch; justify-content:space-evenly;
+    width:min(100%,386px); font-size:clamp(13px,3.6vw,17px);
+    height:100%; padding:0 3%; border-radius:1.12em;
+  }
+  .pop-next {margin:0; width:27%; justify-content:space-evenly; border:none; border-right:1px dashed #adb0c2; gap:2px; padding:0 3% 0 0; line-height:1}
+  .pop-next span {max-width:3em}
+  .pop-next canvas {width:50%; max-width:calc(var(--stats)*1.04)}
+  .pop-score {display:flex; flex:1; align-items:center; padding:0}
+  .pop-earned {width:43%; justify-content:center; gap:.38em}
+  .pop-earned div {display:block; flex:0}
+  .pop-earned svg {width:26%; max-width:40px}
+  .pop-earned strong,.pop-stats strong {font-size:1.27em; margin:0}
+  .pop-stats {margin:0; width:57%; font-size:1em; border-left:2px solid #c0c8db}
+}
+@media (max-width:760px) and (max-height:710px) and (orientation:portrait) {
+  .pop {--space:15px; --tabs:43px; --stats:44px; --tools:34px; --top:14px; --key-height:44px}
+  .pop .pop-library__games button,.pop .pop-library__games [data-game=snake] {font-size:15px}
+}
+@media (min-width:500px) and (orientation:landscape) and (max-height:610px) {
+  .pop {
+    --unit:clamp(13px,min(3.2vw,(var(--available) - 48px)/15),32px);
+    --wing:clamp(143px,23vw,217px); --gap:3.5vw; --rail:min(var(--wing),183px);
+    padding:21px 0 27px;
+  }
+  .pop-library {gap:22px}
+  .pop-library__games {gap:20px}
+  .pop-library h1 {font-size:clamp(32px,calc(var(--unit)*1.6),49px)}
+  .pop .pop-library__games button {min-height:47px; font-size:clamp(15px,2.15vw,20px); --km-corner:16px}
+  .pop-reward {font-size:12px}
+  .pop-panel {font-size:14px}
+  .pop-hints h2 {display:none}
+  .pop-control .pop-tools button {width:34px}
+}
+@media (min-width:500px) and (orientation:landscape) and (max-height:560px) {
+  .pop-library h1 {font-size:32px}
+  .pop .pop-library__games button {height:47px; font-size:16px; padding-right:3%}
+  .pop-library__games :is(canvas,.pop-snake) {max-width:44px}
+  .pop-reward {display:none}
+  .pop .pop-hints {display:none}
+  .pop .pop-control {gap:17px}
+  .pop-panel {padding:9px 12px;font-size:14px}
+  .pop-stats {margin-top:.35em}
+  .pop-next {margin:0 0 6px;padding:0 0 6px}
+  .pop-next canvas {width:32%}
+  .is-playing .pop-friends {width:calc(var(--unit)*2.8)}
+}
+@media (min-width:500px) and (orientation:landscape) and (max-height:610px) and (any-pointer:coarse),
+       (min-width:500px) and (orientation:landscape) and (max-width:760px) and (max-height:610px) {
+  .pop {
+    --bottom:calc(15px + max(var(--preview-space,0px),env(safe-area-inset-bottom,0px)));
+    --unit:clamp(11px,min(3.2vw,(var(--available) - 15px - var(--bottom))/15),32px);
+    --rail:clamp(134px,22vw,190px);
+    --gap:clamp(24px,6vw,68px);
+    padding:15px 0 var(--bottom);
+  }
+  .pop .pop-hints,.pop .pop-reward,.pop .pop-library h1,
+  .pop:has(.is-playing) .pop-library,.pop .is-playing .pop-friends,
+  .pop-console:not(.is-playing) .pop-panel {display:none}
+  .pop .pop-control {gap:20px}
+  .pop .pop-tip {font-size:min(10px,calc(var(--unit)*.56))}
+  .pop .pop-library__games button {min-width:0; padding-inline:2%; font-size:min(15px,2.55vw)}
+  .pop:not(:has(.is-playing)) .pop-arcade {column-gap:min(var(--gap),3vw)}
+  .pop:not(:has(.is-playing)) .pop-console {column-gap:min(var(--gap),3vw)}
+  .pop .pop-tools button.km-gel-icon {width:36px}
+  .pop:has(.is-playing) .pop-arcade {grid-template-columns:auto}
+  .pop-console.is-playing {grid-template-columns:var(--rail) calc(var(--unit)*10) var(--rail); row-gap:14px}
+  .is-playing .pop-control,.is-playing .pop-info {display:contents}
+  .is-playing .pop-machine {grid-area:1/2/3/3}
+  .is-playing .pop-pad {grid-area:1/3/3/4}
+  .is-playing .pop-tools {grid-area:1/1; align-self:end}
+  .is-playing .pop-panel {grid-area:2/1; align-self:start; padding:8px 10px; font-size:13px}
+  .pop-next {margin:0 0 6px; padding:0 0 4px}
+  .pop-next canvas {width:30%}
+  .pop-stats {margin-top:.25em}
+}
+@media (max-height:600px) and (orientation:portrait), (max-height:419px) and (orientation:landscape) {
+  body:has(#PBarNextFrame):has(km-game-room) .km-header .km-notice {display:none}
+}
+@media (max-height:355px) and (orientation:landscape) and (min-width:500px) {
+  .pop {--unit:clamp(10px,min(3.2vw,(var(--available) - 24px - var(--preview-space,0px))/15),15px)}
+  .pop {--key-height:44px; padding-block:10px calc(14px + var(--preview-space,0px))}
+  .pop .pop-control {gap:13px}
+  .pop-pad {row-gap:15px}
+  .pop .pop-tools button.km-gel-icon {width:34px}
+  .is-playing .pop-panel {padding:5px 8px; font-size:12px}
+  .pop-next canvas {max-height:24px; object-fit:contain}
+  .pop-console.is-playing {row-gap:10px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pop-screen::before {transition:opacity .35s ease-out}
+  .pop-start:has([data-play]:is(:hover,:focus-visible)) .pop-logo b {
+    animation:pop-letter .41s ease-in-out calc(var(--word,0s) + var(--beat,0s));
+    transform-origin:50% 90%;
+  }
+  .pop-logo strong {--word:.18s}
+  .pop-logo b:nth-child(2) {--beat:.04s}
+  .pop-logo b:nth-child(3) {--beat:.08s}
+  .pop-logo b:nth-child(4) {--beat:.12s}
+  .pop-logo b:nth-child(5) {--beat:.16s}
+  @keyframes pop-letter {
+    22% {transform:scale(1.1,.85)}
+    53% {transform:translateY(-.08em) scale(.94,1.08)}
+    80% {transform:scale(1.04,.94)}
+  }
+  .pop-console:not(.is-playing) .pop-players {animation:pop-bob 3.4s ease-in-out infinite}
+  .pop-console:not(.is-playing) .pop-flash {animation:pop-light 3.4s ease-in-out infinite}
+  .pop-console:not(.is-playing) .pop-flash:last-child {animation-delay:.31s}
+  @keyframes pop-bob {
+    0%,100% {transform:translateY(1.2%) rotate(-2deg)}
+    50% {transform:translateY(-2.2%) rotate(1.5deg)}
+  }
+  @keyframes pop-light {0%,33%,51%,100% {opacity:0} 41% {opacity:.9}}
+  .pop-library__games [data-game]:enabled:hover canvas {animation:pop-bend .62s both}
+  @keyframes pop-bend {
+    0%,100% {transform:none}
+    21% {transform:translateY(6%) scale(1.13,.8) rotate(4deg)}
+    49% {transform:translateY(-11%) scale(.9,1.15) rotate(-7deg)}
+    78% {transform:translateY(3%) scale(1.07,.92)}
+  }
+}

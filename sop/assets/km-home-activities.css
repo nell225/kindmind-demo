@@ -1,0 +1,21 @@
+/* The collection grid remains available as an optional theme section. */
+.km-atlas { color:var(--km-ink); font-family:var(--km-body); }
+.km-atlas__wrap { box-sizing:border-box; width:min(100%,1500px); margin:auto; padding:clamp(34px,4.8vw,76px) var(--km-gutter); }
+.km-atlas__head { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.km-atlas :is(h2,h3,p) { margin:0; color:inherit; }
+.km-atlas__head h2 { font:780 clamp(32px,3.8vw,58px)/1.05 var(--km-display); letter-spacing:-.05em; }
+.km-atlas__kicker { font:700 13px/1.4 var(--km-body); }
+.km-atlas__collage { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.5vw,24px); margin-top:20px; }
+.km-atlas__tile { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; min-width:0; color:inherit; text-decoration:none; }
+.km-atlas__scenery { display:none; }
+.km-atlas__picture { grid-row:1; grid-column:1/-1; aspect-ratio:1.6; width:100%; border-radius:16px; background:var(--km-mist); padding:12px; }
+.km-atlas__picture img { width:100%; height:100%; object-fit:contain; }
+.km-atlas__label h3 { font:730 clamp(21px,1.85vw,30px)/1.1 var(--km-display); }
+.km-atlas__label p { margin-top:5px; line-height:1.45; }
+.km-atlas__more,.km-atlas__go { display:inline-flex; align-items:center; gap:8px; }
+.km-atlas svg { width:16px; height:16px; }
+.km-atlas a:focus-visible { outline:3px solid var(--km-ink); outline-offset:4px; }
+
+@media(max-width:600px) {
+  .km-atlas__collage { grid-template-columns:1fr; }
+}

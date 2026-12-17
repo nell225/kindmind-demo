@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 100" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="gel" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#5577fb"/>
+      <stop offset=".58" stop-color="#3757ed"/>
+      <stop offset=".92" stop-color="#304ce0"/>
+      <stop offset="1" stop-color="#4165f8"/>
+    </linearGradient>
+    <linearGradient id="lip">
+      <stop stop-color="#3552d8"/>
+      <stop offset=".43" stop-color="#253fbe"/>
+      <stop offset=".77" stop-color="#3558e0"/>
+      <stop offset="1" stop-color="#263db9"/>
+    </linearGradient>
+    <linearGradient id="glint">
+      <stop stop-color="#fff" stop-opacity=".15"/>
+      <stop offset=".28" stop-color="#aff4ff" stop-opacity=".8"/>
+      <stop offset=".74" stop-color="#b6ddff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".47"/>
+    </linearGradient>
+    <path id="wave" d="M-3 81 C34 81 45 89 91 89 S145 79 189 79 249 88 298 88 361 78 405 78 466 89 505 89 560 81 583 81"/>
+  </defs>
+  <use href="#wave" transform="translate(0 8)" stroke="#263dbe" stroke-opacity=".09" stroke-width="4"/>
+  <use href="#wave" stroke="url(#lip)" stroke-width="13"/>
+  <path fill="url(#gel)" d="M-3 81 C34 81 45 89 91 89 S145 79 189 79 249 88 298 88 361 78 405 78 466 89 505 89 560 81 583 81 V0 H-3Z"/>
+  <use href="#wave" stroke="url(#glint)" stroke-width="1.6"/>
+  <path d="M54 82Q91 88 121 82M133 80l6-1M467 81Q486 86 508 85" stroke="#c6eeff" stroke-width="2.3" stroke-linecap="round" stroke-opacity=".58"/>
+</svg>

@@ -1,0 +1,36 @@
+.km-mission {
+  background: var(--km-vanilla); color: var(--km-ink);
+  padding: clamp(39px,4.1vw,64px) var(--km-gutter) clamp(41px,4.2vw,66px);
+}
+.km-mission__inner { max-width: 1160px; margin-inline: auto; scroll-margin-top: var(--km-sticky-height,110px); }
+.km-mission h2 {
+  margin: 0 0 1.1em; font: 610 clamp(28px,3.24vw,48px)/1.05 var(--km-display);
+  letter-spacing: -.015em; color: inherit; text-transform: none; text-wrap: balance; text-align: center;
+}
+.km-mission__photos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(15px,2.4vw,40px); }
+.km-mission__print { position: relative; padding: 11px 11px 15px; }
+.km-mission__image { aspect-ratio: 1.16; border-radius: 20px; overflow: hidden; }
+.km-mission__image img { width: 100%; height: 100%; object-fit: cover; }
+.km-mission__caption { text-align: center; }
+.km-mission h3 { color: inherit; margin: .7em 0 .25em; font: 600 clamp(21px,1.85vw,30px)/1.15 var(--km-display); letter-spacing: -.015em; text-transform: none; }
+.km-mission p { margin: 0; font: 500 clamp(15px,1.2vw,18px)/1.46 var(--km-body); }
+.km-mission a {
+  --icon-stroke-width: 2.2px;
+  display: inline-flex; align-items: center; gap: .34em; color: var(--km-cobalt);
+  text-decoration: none; font: 580 clamp(16px,1.35vw,21px)/1.25 var(--km-display); min-height: 44px; margin-top: 4px;
+}
+.km-mission a::after { content: ''; position: absolute; inset: 0; }
+.km-mission a svg { width: 1.2em; height: 1.2em; }
+.km-mission a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media(prefers-reduced-motion:no-preference) {
+  .km-mission__image img { transition: scale .45s ease; }
+  .km-mission__print:hover img { scale: 1.045; }
+}
+@media(max-width:700px) {
+  .km-mission__photos { grid-template-columns: 100%; gap: 24px; max-width: 460px; margin: auto; }
+  .km-mission__print { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: 6%; }
+  .km-mission__image { aspect-ratio: .93; }
+  .km-mission__caption { text-align: left; }
+  .km-mission h3 { margin-top: 0; }
+  .km-mission a { margin-top: 0; }
+}

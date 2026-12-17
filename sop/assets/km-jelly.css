@@ -1,0 +1,176 @@
+/* Two soft studs echo the single row of pegs on the toys. */
+body .km-jelly-brick {
+  --jelly-top: var(--km-jelly-top,#8be5e5);
+  --jelly-bottom: var(--km-jelly-bottom,#38c1cb);
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--km-radius-button);
+  color: var(--km-jelly-ink,var(--km-ink));
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 17px 5px at 18% 12%,rgb(255 255 255 / .77),transparent 95%),linear-gradient(160deg,var(--jelly-top),color-mix(in srgb,var(--jelly-bottom) 83%,transparent) 55%,var(--jelly-bottom) 95%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .72), inset 0 -2px 0 rgb(17 28 78 / .08), 0 4px 0 rgb(17 28 78 / .18);
+  transform-origin: center bottom;
+  -webkit-tap-highlight-color: transparent;
+}
+body .km-jelly-brick::before, body .km-jelly-brick::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 1px);
+  width: clamp(15px,15%,27px);
+  height: 6px;
+  pointer-events: none;
+  border-radius: 8px 8px 1px 1px;
+  background: linear-gradient(120deg,var(--jelly-top),color-mix(in srgb,var(--jelly-top) 86%,transparent) 48%,var(--jelly-top));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .6);
+}
+body .km-jelly-brick::before { left: 19%; }
+body .km-jelly-brick::after { right: 19%; }
+/* The keyboard cue sits inside the soft face, clear of the raised pegs and neighbouring buttons. */
+body .page-wrapper :is(.km-soft-button, .km-push, .km-jelly-brick, .km-gel-icon, .km-footer__field button,
+    .km-studio-switch button, .km-quiz__progress button,
+    [data-km-quick-add] .quick-add__button, .km-shop-shelf .facets-toggle__button,
+    .km-shop-shelf .facets--horizontal .facets__summary):focus-visible {
+  outline: 2px dashed var(--card-navy, var(--km-jelly-ink, currentColor));
+  outline-offset: -5px;
+}
+body .km-jelly-brick:active { box-shadow: inset 0 2px 3px rgb(17 28 78 / .16),0 1px 0 rgb(17 28 78 / .18); }
+.km-jelly-brick--yellow { --km-jelly-top: #ffef77; --km-jelly-bottom: #ffce27; }
+.km-jelly-brick--pink { --km-jelly-top: #ffc2dd; --km-jelly-bottom: #f087b7; }
+body .km-block-card {
+  position: relative;
+  overflow: visible;
+  border-radius: var(--km-radius-card);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .72),0 5px 0 rgb(17 28 78 / .08);
+}
+body .km-block-card::before, body .km-block-card::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 2px);
+  width: clamp(29px,12%,63px);
+  height: clamp(8px,1vw,13px);
+  pointer-events: none;
+  border-radius: 15px 15px 2px 2px;
+  background: var(--km-stud-color,white);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .66);
+}
+body .km-block-card::before { left: 22%; }
+body .km-block-card::after { right: 22%; }
+@media (hover:hover) {
+  body .km-jelly-brick:hover { color: var(--km-jelly-ink,var(--km-ink)); filter: brightness(1.035); }
+}
+
+/* Shop and Gift Finder share the same quick-add brick and confirmation state. */
+[data-km-quick-add] .quick-add button.quick-add__button {
+  --button-color:var(--card-navy); --quick-add-foreground:var(--card-navy);
+  align-items:center; justify-content:center; gap:.44em; width:var(--buy-width); min-width:0; max-inline-size:none;
+  height:var(--buy-height); min-height:var(--buy-height); padding:0 4px; opacity:1;
+  --km-tap-spring:enabled;
+  border:0; border-radius:clamp(11px,5.5cqw,16px); overflow:visible; isolation:isolate;
+  background:radial-gradient(ellipse 13% 7% at 16% 14%,#ffffffcc,transparent),linear-gradient(165deg,#ffeb82,#ffda24 80%);
+  box-shadow:inset 0 2px 1px #ffffffaa,0 4px 0 #e5b229,0 7px 0 #14265a14; color:var(--card-navy);
+  font:620 clamp(14px,6.25cqw,27px)/1 var(--km-display); letter-spacing:-.015em;
+}
+[data-km-quick-add] .quick-add button.quick-add__button::before,[data-km-quick-add] .quick-add button.quick-add__button::after {
+  content:""; position:absolute; inset:auto auto calc(100% - 1px) 19%; z-index:-1; width:19%; height:clamp(5px,2.4cqw,8px);
+  border-radius:6px 6px 2px 2px; background:linear-gradient(to right,#ffe765,#fff19a,#ffe264); pointer-events:none;
+}
+[data-km-quick-add] .quick-add button.quick-add__button::after { left:auto; right:19%; }
+[data-km-quick-add] .quick-add button.quick-add__button[data-added="true"] { color:transparent; }
+[data-km-quick-add] .quick-add button.quick-add__button:disabled { opacity:.6; }
+[data-km-quick-add] .quick-add .quick-add__button .add-to-cart-icon svg { display:none; }
+[data-km-quick-add] .quick-add .quick-add__button .add-to-cart-icon::before {
+  content:''; width:100%; height:100%; background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5h20l1 13.6a2.1 2.1 0 0 1-2.2 2.2H5.2A2.1 2.1 0 0 1 3 24.1zM9.2 12V8a4.8 4.8 0 0 1 9.6 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+[data-km-quick-add] .quick-add .quick-add__button .add-to-cart-icon { width:1.26em; height:1.26em; margin:0; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  [data-km-quick-add] .quick-add button.quick-add__button:active { transform:scale(1.04,.91); }
+}
+
+/* Start the tick on contact, then expand the ring and rays during the flight. */
+:is([data-km-quick-add], .km-pdp) .add-to-cart-button {
+  --base-delay: 0;
+  --check-speed: .11;
+  --step-delay: .45;
+  --tick-speed: .125;
+  --ring-speed: .15;
+  --burst-speed: .22;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:is([data-km-quick-add], .km-pdp) .add-to-cart-button .checkmark-burst .check {
+  filter: none;
+  opacity: 1;
+}
+:is([data-km-quick-add], .km-pdp) .add-to-cart-button .add-to-cart__added {
+  pointer-events: none;
+  color: var(--km-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-km-quick-add], .km-pdp) .add-to-cart-button .checkmark-burst {
+    transition: opacity 90ms ease-out;
+  }
+}
+
+[data-km-quick-add] { -webkit-tap-highlight-color: transparent; }
+span.km-cart-flight { display: grid; place-items: center; }
+span.km-cart-flight svg {
+  width: 66%; height: 66%; padding: 14%; border-radius: 28%;
+  color: var(--km-ink); background: var(--km-lemon);
+}
+span.km-cart-flight img { width: 100%; height: 100%; object-fit: contain; }
+.km-add-error {
+  position: absolute; z-index: 5; inset: auto 6px calc(var(--buy-height, 44px) + 32px);
+  border-radius: 12px; padding: 10px; background: #fff1ef; color: #98223c;
+  font: 650 14px/1.3 var(--km-body); text-align: center; pointer-events: none;
+}
+.km-pdp > .km-add-error {
+  position: fixed; inset: auto 12px 15%; max-width: 360px; margin-inline: auto; z-index: 10;
+}
+
+/* Compress on contact. Release is animated separately so that even taps rebound. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.km-jelly-brick,.km-gift-action,.quick-add__button,.add-to-cart-button,
+      .cart__checkout-button,.km-footer__field button,
+      .km-magic__text,.km-idea-card__like,.km-shop-brick,.km-ideas-button,.km-magic__choose,
+      .km-magic__save,.km-magic__back,.km-gallery-button,.km-support__button,
+      .km-studio-primary,.km-shelf-tools__menu > summary,.km-bench__dot,.km-gifts__tools a,
+      .km-studio__tabs button,.km-magic__piece,.cart-discount__button,.km-push,.km-cart-link,.km-portal__button,
+      .km-lines__action,.km-campaign__caption,.quantity-selector button,
+      .km-studio [data-creator-mode],.km-bag [data-demo-wallet],.km-pdp .shopify-payment-button__button) {
+    --km-tap-spring: enabled;
+    transform-origin: 50% 75%;
+    transition: scale 400ms cubic-bezier(.2,1.85,.38,1),box-shadow 140ms ease,background-color 150ms ease;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :is(.km-push,.km-jelly-brick,.km-ideas-button,.km-cart-link,.quick-add__button,.km-shop-brick,
+        .km-magic__choose,.km-studio-primary,.add-to-cart-button,.km-footer__field button):not(:disabled,[aria-disabled="true"]):hover {
+      scale: .983 1.06;
+    }
+  }
+  body :is(a,button,summary,span)[data-km-pressed] {
+    /* Keep a held button compressed even when its hover rule also applies. */
+    transform-origin: 50% var(--km-contact,75%) !important;
+    scale: 1.065 .77 !important;
+    transition: scale 95ms cubic-bezier(.2,.85,.45,1) !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .km-hero-rebound > :is(span, strong) {
+    transform-origin: center 85%;
+    animation: km-hero-rebound 650ms cubic-bezier(.32, 0, .24, 1) 1;
+  }
+  .km-hero-rebound > :nth-child(2) { animation-delay: 80ms; }
+
+  @keyframes km-hero-rebound {
+    0%, 100% { transform: none; }
+    18% { transform: translateY(.05em) scale(1.02, .82); }
+    43% { transform: translateY(-.09em) scale(.98, 1.08); }
+    65% { transform: translateY(.025em) scale(1.008, .965); }
+    82% { transform: translateY(-.015em) scale(.997, 1.015); }
+  }
+}
+:is(.km-mission__print,.km-lines__item) { transform-origin: center bottom; }

@@ -1,0 +1,143 @@
+.km-play-worlds {
+  padding: clamp(32px, 4.5vw, 80px) var(--km-gutter);
+  color: var(--km-ink);
+  background: #f8f7f4;
+}
+.km-play-worlds__inner {
+  --worlds-gap: clamp(7px, .85vw, 15px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--worlds-gap);
+  max-width: 1080px;
+  margin: auto;
+}
+.km-play-worlds__feature {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  min-width: 0;
+  aspect-ratio: .97;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #344537;
+  color: white;
+  text-align: center;
+}
+.km-play-worlds__feature-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.km-play-worlds__feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgb(10 23 23 / .58), rgb(10 23 23 / .35) 26%, transparent 56%);
+}
+.km-play-worlds__feature-copy {
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 1.3vw, 20px);
+  padding: clamp(24px, 3.1vw, 52px) 12px 12px;
+}
+.km-play-worlds h2 {
+  margin: 0;
+  color: white;
+  font: 700 clamp(32px, 3.2vw, 54px)/1 var(--km-display);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  text-transform: none;
+}
+.km-play-worlds .km-play-worlds__feature-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 44px;
+  padding: .7em 1.1em;
+  border-radius: 7px;
+  background: white;
+  color: var(--km-ink);
+  font: 700 clamp(15px, 1.15vw, 19px)/1.1 var(--km-body);
+  text-decoration: none;
+}
+.km-play-worlds__feature-link svg { width: 1.2em; height: 1.2em; --icon-stroke-width: 1.8; }
+.km-play-worlds__grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--worlds-gap);
+  padding: 0;
+  margin: 0;
+}
+.km-play-worlds__grid li { display: grid; min-width: 0; }
+.km-play-worlds__grid > li:last-child:nth-child(odd) { grid-column: 1/-1; }
+.km-world-poster {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 0;
+  border-radius: 2px;
+  color: var(--km-ink);
+  text-decoration: none;
+}
+.km-world-poster--safari { background: #9bd5b1; }
+.km-world-poster--princess { background: #e2bad9; }
+.km-world-poster--ocean { background: #8bdbdf; }
+.km-world-poster--mini { background: #ffd575; }
+.km-world-poster__label {
+  z-index: 1;
+  width: fit-content;
+  padding: clamp(10px, 1.25vw, 21px) clamp(10px, 1.25vw, 21px) 0;
+  color: var(--km-ink);
+  font: 700 clamp(17px, 1.5vw, 22px)/1.08 var(--km-display);
+  letter-spacing: -.025em;
+}
+.km-world-poster__product {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 3% 6% 5%;
+  object-fit: contain;
+}
+.km-world-poster--princess .km-world-poster__product { padding: 0 3% 1%; }
+.km-world-poster--custom .km-world-poster__product { position: absolute; inset: 0; padding: 0; object-fit: cover; }
+.km-world-poster--custom .km-world-poster__label { margin: 7px; padding: 5px 9px; color: var(--km-ink); background: var(--km-cream); border-radius: 5px; }
+.km-world-poster__pair { position: relative; display: block; min-height: 0; }
+.km-world-poster__pair img {
+  position: absolute;
+  width: 69%;
+  height: 90%;
+  object-fit: contain;
+}
+.km-world-poster__pair img:first-child { left: -1%; top: -1%; transform: rotate(-8deg); }
+.km-world-poster__pair img:last-child { right: -2%; bottom: -1%; transform: rotate(5deg); }
+.km-play-worlds a:focus-visible { outline: 3px solid var(--km-ink); outline-offset: 3px; }
+@media (hover: hover) {
+  .km-world-poster:hover .km-world-poster__label { text-decoration: underline; text-underline-offset: 4px; }
+  .km-play-worlds__feature-link:hover { background: var(--km-sun); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .km-world-poster__product, .km-world-poster__pair { transition: transform .25s ease; }
+  .km-world-poster:hover :is(.km-world-poster__product, .km-world-poster__pair) { transform: scale(1.035); }
+}
+@media (max-width: 799px) {
+  .km-play-worlds { padding-inline: clamp(14px, 4vw, 30px); }
+  .km-play-worlds__inner { grid-template-columns: 1fr; max-width: 640px; }
+  .km-play-worlds__feature { aspect-ratio: 1.42; }
+  .km-play-worlds__feature-photo { object-position: center 42%; }
+  .km-play-worlds__feature-copy { padding-top: clamp(15px, 4vw, 28px); gap: 8px; }
+  .km-play-worlds__feature-link { font-size: 15px; }
+  .km-world-poster { aspect-ratio: 1.13; }
+  .km-world-poster__label { padding: 11px 10px 0; font-size: clamp(17px, 3.8vw, 21px); }
+}

@@ -1,0 +1,11 @@
+.km-family-photos { display: block; max-width: 1250px; margin: 0 auto; padding: clamp(24px,3.4vw,48px) var(--km-gutter); color: var(--km-ink); text-align: center; }
+.km-family-photos h2 { margin: 0; color: inherit; font: 700 var(--km-h2,28px)/1.2 var(--km-display); }
+.km-family-photos label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; font: 550 14px/1.4 var(--km-body); }
+.km-family-photos select { min-height: 44px; border-radius: 8px; border: 1px solid currentColor; background: white; color: inherit; font: inherit; padding: 6px 10px; }
+.km-family-photos [hidden] { display: none; }
+.km-family-photos__grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr)); gap: 16px; margin: 18px auto 0; }
+.km-family-photos figure { margin: 0; min-width: 0; }
+.km-family-photos figure img { display: block; width: 100%; max-height: 340px; object-fit: contain; border-radius: 14px; }
+.km-family-photos a { display: block; color: inherit; font: 650 16px/1.4 var(--km-display); text-underline-offset: 4px; }
+.km-family-photos a span { display: inline-block; padding-top: 8px; }
+.km-family-photos figcaption { font: 400 14px/1.4 var(--km-body); margin-top: 4px; }
